@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,durable]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy relay tests
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: steadfast
+          POSTGRES_PASSWORD: steadfast
+          POSTGRES_DB: steadfast
+        ports:
+          - 54329:5432
+        options: >-
+          --health-cmd "pg_isready -U steadfast" --health-interval 2s
+          --health-timeout 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: pip install -e ".[dev,durable]"
+      - name: Tests, including the Docker sandbox and the run on Postgres
+        run: pytest -q -rs
