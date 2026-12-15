@@ -1,0 +1,39 @@
+{
+ "dataset": "SWE-bench/SWE-bench_Verified",
+ "rule": "a random sample of 30 (seed 2026) from the tasks annotated as '<15 min fix' in the pure-Python projects (django, sympy, pytest, requests, sphinx, pylint, flask)",
+ "tasks": [
+  "django__django-10097",
+  "django__django-10914",
+  "django__django-11951",
+  "django__django-11964",
+  "django__django-12304",
+  "django__django-12308",
+  "django__django-12741",
+  "django__django-13089",
+  "django__django-14580",
+  "django__django-14787",
+  "django__django-14999",
+  "django__django-15277",
+  "django__django-15851",
+  "django__django-16145",
+  "django__django-16255",
+  "django__django-16801",
+  "django__django-17029",
+  "django__django-9296",
+  "psf__requests-1921",
+  "pylint-dev__pylint-7277",
+  "pytest-dev__pytest-7432",
+  "sphinx-doc__sphinx-10449",
+  "sphinx-doc__sphinx-7462",
+  "sphinx-doc__sphinx-9258",
+  "sphinx-doc__sphinx-9367",
+  "sphinx-doc__sphinx-9711",
+  "sympy__sympy-15875",
+  "sympy__sympy-16766",
+  "sympy__sympy-18189",
+  "sympy__sympy-19495"
+ ],
+ "excluded": {
+  "psf__requests-1921": "its tests call a live web service, and the reference fix itself fails 3 of them here"
+ }
+}
